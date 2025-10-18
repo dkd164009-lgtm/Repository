@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Elements Demo</title>
+  <style>
+/* === СТИЛИ ИЗ UIVERSE.IO === */
+
+/* ---------- БЛЕСТЯЩАЯ КНОПКА ---------- */
+.btn-shine {
+  position: relative;
+  display: inline-block;
+  margin: 60px auto;
+  padding: 12px 48px;
+  color: #fff;
+  background: linear-gradient(to right, #9f9f9f 0, #fff 10%, #868686 20%);
+  background-position: 0;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s infinite linear;
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: "Poppins", sans-serif;
+}
+
+@keyframes shine {
+  0% { background-position: 0; }
+  60% { background-position: 180px; }
+  100% { background-position: 180px; }
+}
+
+/* ---------- WAVE INPUT ---------- */
+.wave-group {
+  position: relative;
+  margin: 60px auto;
+  width: 220px;
+}
+
+.wave-group .input {
+  font-size: 16px;
+  padding: 10px 10px 10px 5px;
+  display: block;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #515151;
+  background: transparent;
+  color: white;
+}
+
+.wave-group .input:focus { outline: none; }
+
+.wave-group .label {
+  color: #999;
+  font-size: 18px;
+  font-weight: normal;
+  position: absolute;
+  pointer-events: none;
+  left: 5px;
+  top: 10px;
+  display: flex;
+}
+
+.wave-group .label-char {
+  transition: 0.2s ease all;
+  transition-delay: calc(var(--index) * .05s);
+}
+
+.wave-group .input:focus ~ label .label-char,
+.wave-group .input:valid ~ label .label-char {
+  transform: translateY(-20px);
+  font-size: 14px;
+  color: #5264AE;
+}
+
+.wave-group .bar {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.wave-group .bar:before, .wave-group .bar:after {
+  content: '';
+  height: 2px;
+  width: 0;
+  bottom: 1px;
+  position: absolute;
+  background: #5264AE;
+  transition: 0.2s ease all;
+}
+
+.wave-group .bar:before { left: 50%; }
+.wave-group .bar:after { right: 50%; }
+
+.wave-group .input:focus ~ .bar:before,
+.wave-group .input:focus ~ .bar:after {
+  width: 50%;
+}
+
+/* ---------- TORCH ---------- */
+.container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  margin: 80px auto;
+}
+
+.simple-text {
+  position: absolute;
+  bottom: -40px;
+  width: 120px;
+  text-align: center;
+  color: white;
+  font-size: 16pt;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+.torch {
+  display: flex;
+  justify-content: center;
+  height: 150px;
+}
+
+.head, .stick {
+  position: absolute;
+  width: 30px;
+  transform-style: preserve-3d;
+  transform: rotateX(-30deg) rotateY(45deg);
+}
+
+.stick { position: relative; height: 120px; }
+
+.face {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 50% 50%;
+  background-color: #000000;
+}
+
+.top { transform: rotateX(90deg) translateZ(15px); }
+.left { transform: rotateY(-90deg) translateZ(15px); }
+.right { transform: rotateY(0deg) translateZ(15px); }
+
+.top div, .left div, .right div { width: 102%; height: 102%; }
+
+.top div:nth-child(1),
+.left div:nth-child(3),
+.right div:nth-child(3) { background-color: #ffff9760; }
+
+.top div:nth-child(2),
+.left div:nth-child(1),
+.right div:nth-child(1) { background-color: #ffd80060; }
+
+.top div:nth-child(3),
+.left div:nth-child(4),
+.right div:nth-child(4) { background-color: #ffffff60; }
+
+.top div:nth-child(4),
+.left div:nth-child(2),
+.right div:nth-child(2) { background-color: #ff8f0060; }
+
+.side {
+  position: absolute;
+  width: 30px;
+  height: 120px;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: repeat(8, 12.5%);
+  translate: 0 12px;
+}
+
+.side-left { transform: rotateY(-90deg) translateZ(15px) translateY(8px); }
+.side-right { transform: rotateY(0deg) translateZ(15px) translateY(8px); }
+
+.side div { width: 103%; height: 103%; background-color: #3a2d1b; }
+
+.container input:checked ~ .torch .face {
+  filter: drop-shadow(0px 0px 2px rgb(255, 255, 255))
+          drop-shadow(0px 0px 10px rgba(255, 237, 156, 0.7))
+          drop-shadow(0px 0px 25px rgba(255, 227, 101, 0.4));
+}
+
+/* ---------- CARD ---------- */
+.card {
+  width: 190px;
+  height: 254px;
+  background: #07182E;
+  position: relative;
+  display: flex;
+  place-content: center;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+  margin: 80px auto;
+}
+
+.card h2 {
+  z-index: 1;
+  color: white;
+  font-size: 2em;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  background-image: linear-gradient(180deg, rgb(0, 183, 255), rgb(255, 48, 255));
+  height: 130%;
+  animation: rotBGimg 3s linear infinite;
+}
+
+@keyframes rotBGimg {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  background: #07182E;
+  inset: 5px;
+  border-radius: 15px;
+}
+
+/* ---------- ОБЩИЙ ФОН ---------- */
+body {
+  background: #0e0e0e;
+  color: white;
+  font-family: Poppins, sans-serif;
+  text-align: center;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Блестящая кнопка -->
+  <a href="#" class="btn-shine">Нажми меня</a>
+
+  <!-- Поле ввода с анимацией -->
+  <div class="wave-group">
+    <input required type="text" class="input">
+    <label class="label">
+      <span class="label-char" style="--index: 0">И</span>
+      <span class="label-char" style="--index: 1">м</span>
+      <span class="label-char" style="--index: 2">я</span>
+    </label>
+    <span class="bar"></span>
+  </div>
+
+  <!-- 3D факел -->
+  <label class="container">
+    <input type="checkbox">
+    <div class="torch">
+      <div class="head">
+        <div class="face top">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <div class="face left">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <div class="face right">
+          <div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+      <div class="stick">
+        <div class="side side-left">
+          ${'<div></div>'.repeat(16)}
+        </div>
+        <div class="side side-right">
+          ${'<div></div>'.repeat(16)}
+        </div>
+      </div>
+    </div>
+    <div class="simple-text">Torch</div>
+  </label>
+
+  <!-- Карточка -->
+  <div class="card">
+    <h2>Card</h2>
+  </div>
+
+</body>
+</html>
+
